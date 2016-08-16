@@ -10,14 +10,10 @@
 ## Order of Operations
 
 1. The user bootstraps the DHT using the address of a known peer.
-2. The user looks up peers providing data for a desired area by
-   looking up the hash of the coordinates on the DHT and makes connections with
-   any addresses it finds.
-3. The other peers in the area tell the user which objects they are providing
-   for and the user tells other peers what objects they will be providing for.
-4. The user decides which objects are close enough to display and requests the
-   current state of them from each user that stated they would provide for
-   them.
-5. The user verifies the newest state of each object. If it's valid all other
-   states are discarded. If it's invalid it gets discarded and the next newest
-   state is tested.
+2. The user looks up peers providing data for a desired world on the DHT using
+   a unique world ID.
+3. The other peers give the user a signed list of user permissions and object IDs.
+4. The user determines which objects are in their general area and looks up a hash
+   of the current object and a list of users providing it by looking up the object
+   ID on the DHT.
+5. The user renders the objects.
